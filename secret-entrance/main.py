@@ -1,4 +1,4 @@
-
+import math
 
 def parseInput(input):
     if input[0] == 'L':
@@ -11,6 +11,21 @@ def turnDial(currentNum, move):
     
     return newNum
 
+def zeroesCrossed(currentNum, move):
+    if(currentNum + move >= 100): #move dial right
+        return math.floor((currentNum + move) / 100)
+    elif(currentNum + move < 0 and currentNum + move > -100 and currentNum > 0): #mpve dial left 
+        return 1
+    elif(currentNum + move <= -100 and currentNum == 0):
+        return math.floor(abs(currentNum+move) / 100)
+    elif(currentNum + move <= -100):
+        return 1 + math.floor(abs(currentNum+move) / 100)
+    elif(currentNum + move == 0):
+        return 1
+    return 0
+
+
+
 def main():
     numZeros = 0
     currentNum = 50
@@ -19,10 +34,12 @@ def main():
             for line in file:
                 
                 move = parseInput(line) 
-                print("Current number: " + str(currentNum) + "   move: " + str(move))
+                numZerosCrossed = zeroesCrossed(currentNum, move)
+                numZeros += numZerosCrossed
+               
+                print(f"currentNum: {currentNum}   move: {move}    numZeros: {numZerosCrossed}")
                 currentNum = turnDial(currentNum, move)
-                if(currentNum == 0):
-                    numZeros += 1
+
 
     except FileNotFoundError:
         print("Error: The file 'example.txt' was not found.")
